@@ -1,0 +1,27 @@
+{
+	"name": "@storyforce/servertracker",
+	"version": "1.0.0",
+	"private": true,
+	"license": "0BSD",
+	"type": "module",
+	"engines": {
+		"node": ">=22.13"
+	},
+	"scripts": {
+		"check": "tsc --noEmit",
+		"test": "node --import tsx --test test/*.test.ts",
+		"format": "prettier --write \"src/*.ts\" \"test/*.ts\" \"*.mjs\"",
+		"format:check": "prettier --check \"src/*.ts\" \"test/*.ts\" \"*.mjs\"",
+		"dry-run": "wrangler deploy --dry-run",
+		"deploy": "wrangler deploy && node --env-file=.env fail-open.mjs",
+		"register": "node register.mjs"
+	},
+	"devDependencies": {
+		"@cloudflare/workers-types": "5.20260906.1",
+		"@types/node": "26.4.1",
+		"prettier": "3.9.6",
+		"tsx": "4.23.13",
+		"typescript": "7.0.2",
+		"wrangler": "4.129.0"
+	}
+}
